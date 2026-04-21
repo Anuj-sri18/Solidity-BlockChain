@@ -11,5 +11,18 @@
         "file": "contracts/SimpleStorage.sol"
       }
     }
+  },
+  "contracts/ExtraStorage.sol": {
+    "./SimpleStorage.sol": "contracts/SimpleStorage.sol",
+    "__sources__": {
+      "contracts/ExtraStorage.sol": {
+        "content": "// SPDX-License-Identifier: MIT\n\npragma solidity ^0.8.7;\n\nimport \"./SimpleStorage.sol\";\n\ncontract ExtraStorage is SimpleStorage {\n    function store(uint256 _favoriteNumber) public override {\n        favoriteNumber = _favoriteNumber + 5;\n    }\n}\n\n// showing inheritance and overrides",
+        "file": "contracts/ExtraStorage.sol"
+      },
+      "contracts/SimpleStorage.sol": {
+        "content": "// I'm a comment!\n// SPDX-License-Identifier: MIT\n\npragma solidity ^0.8.7;\n// pragma solidity ^0.8.0;\n// pragma solidity >=0.8.0 <0.9.0;\n\ncontract SimpleStorage {\n\n    uint256 favoriteNumber;\n\n    struct People {\n        uint256 favoriteNumber;\n        string name;\n    }\n    // uint256[] public anArray\n    People[] public people;\n\n    mapping(string => uint256) public nameToFavoriteNumber;\n\n    function store(uint256 _favoriteNumber) public virtual {\n        favoriteNumber = _favoriteNumber;\n    }\n    \n    function retrieve() public view returns (uint256){\n        return favoriteNumber;\n    }\n\n    function addPerson(string memory _name, uint256 _favoriteNumber) public {\n        people.push(People(_favoriteNumber, _name));\n        nameToFavoriteNumber[_name] = _favoriteNumber;\n    }\n}",
+        "file": "contracts/SimpleStorage.sol"
+      }
+    }
   }
 }
