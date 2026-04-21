@@ -1,0 +1,15 @@
+{
+  "contracts/StorageFactory.sol": {
+    "./SimpleStorage.sol": "contracts/SimpleStorage.sol",
+    "__sources__": {
+      "contracts/StorageFactory.sol": {
+        "content": "// SPDX-License-Identifier: MIT \n\npragma solidity ^0.8.7;\n\nimport \"./SimpleStorage.sol\"; \n\ncontract StorageFactory {\n    \n    SimpleStorage[] public simpleStorageArray;\n    \n    function createSimpleStorageContract() public {\n        SimpleStorage simpleStorage = new SimpleStorage();  // creates new contract every time this fun is called\n        simpleStorageArray.push(simpleStorage); // pushes the address the new contract to the array\n    }\n    \n    function sfStore(uint256 _simpleStorageIndex, uint256 _simpleStorageNumber) public {\n        // Address \n        // ABI \n        // SimpleStorage(address(simpleStorageArray[_simpleStorageIndex])).store(_simpleStorageNumber);\n        simpleStorageArray[_simpleStorageIndex].store(_simpleStorageNumber);\n    }\n    \n    function sfGet(uint256 _simpleStorageIndex) public view returns (uint256) {\n        // return SimpleStorage(address(simpleStorageArray[_simpleStorageIndex])).retrieve();\n        return simpleStorageArray[_simpleStorageIndex].retrieve();\n    }\n}",
+        "file": "contracts/StorageFactory.sol"
+      },
+      "contracts/SimpleStorage.sol": {
+        "content": "// I'm a comment!\n// SPDX-License-Identifier: MIT\n\npragma solidity ^0.8.7;\n// pragma solidity ^0.8.0;\n// pragma solidity >=0.8.0 <0.9.0;\n\ncontract SimpleStorage {\n\n    uint256 favoriteNumber;\n\n    struct People {\n        uint256 favoriteNumber;\n        string name;\n    }\n    // uint256[] public anArray\n    People[] public people;\n\n    mapping(string => uint256) public nameToFavoriteNumber;\n\n    function store(uint256 _favoriteNumber) public virtual {\n        favoriteNumber = _favoriteNumber;\n    }\n    \n    function retrieve() public view returns (uint256){\n        return favoriteNumber;\n    }\n\n    function addPerson(string memory _name, uint256 _favoriteNumber) public {\n        people.push(People(_favoriteNumber, _name));\n        nameToFavoriteNumber[_name] = _favoriteNumber;\n    }\n}",
+        "file": "contracts/SimpleStorage.sol"
+      }
+    }
+  }
+}
