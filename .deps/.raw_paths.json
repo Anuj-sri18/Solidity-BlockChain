@@ -1,0 +1,7 @@
+{
+  "@chainlink/contracts@1.5.0/src/v0.8/interfaces/AggregatorV3Interface.sol": ".deps/npm/@chainlink/contracts@1.5.0/src/v0.8/interfaces/AggregatorV3Interface.sol",
+  "contracts@0.4.0/PriceConverter.sol": ".deps/npm/contracts@0.4.0/PriceConverter.sol",
+  "@chainlink/contracts@1.5.0/src/v0.8/shared/interfaces/AggregatorV3Interface.sol": ".deps/npm/@chainlink/contracts@1.5.0/src/v0.8/shared/interfaces/AggregatorV3Interface.sol",
+  "contracts@0.4.0/To_sendand_withdraw/PriceConverter.sol": ".deps/npm/contracts@0.4.0/To_sendand_withdraw/PriceConverter.sol",
+  "contracts@0.4.0/To_sendand_withdraw/PriceConvertr.sol": ".deps/npm/contracts@0.4.0/To_sendand_withdraw/PriceConvertr.sol"
+}
